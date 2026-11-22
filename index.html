@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#123c70">
+    <title>SPORTY | Campus Equipment</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="#home" aria-label="SPORTY home">SPORTY<span>.</span></a>
+        <button class="menu-button" id="menuBtn" type="button" aria-expanded="false" aria-controls="navbar" aria-label="Open navigation">☰</button>
+        <nav id="navbar" aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#catalogue">Catalogue</a>
+            <a href="#issue">Issue equipment</a>
+            <a href="#details">Details</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <p class="eyebrow">YOUR GAME STARTS HERE</p>
+                <h1>Find your next<br>favorite sport.</h1>
+                <p class="hero-copy">Browse campus equipment, check what’s available, and borrow what you need.</p>
+                <form class="hero-search" id="heroSearchForm" role="search">
+                    <label class="sr-only" for="heroSearch">Search equipment</label>
+                    <input id="heroSearch" type="search" placeholder="Try “football” or “racket”">
+                    <button class="button button-primary" type="submit">Find equipment</button>
+                </form>
+                <div class="stats" aria-label="Inventory summary">
+                    <div class="stat-card"><strong id="totalCount">0</strong><span>Total items</span></div>
+                    <div class="stat-card"><strong id="availableCount">0</strong><span>Available</span></div>
+                    <div class="stat-card"><strong id="issuedCount">0</strong><span>Currently issued</span></div>
+                </div>
+            </div>
+            <div class="hero-decoration" aria-hidden="true"><span>SPORT</span></div>
+        </section>
+
+        <section class="section catalogue-section" id="catalogue">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">PICK YOUR PLAY</p>
+                    <h2>Equipment catalogue</h2>
+                </div>
+                <label class="catalogue-search">
+                    <span class="sr-only">Filter equipment</span>
+                    <input id="searchInput" type="search" placeholder="Search equipment...">
+                </label>
+            </div>
+            <div class="equipment-grid" id="equipmentList" aria-live="polite"></div>
+            <p class="empty-state" id="emptyState" hidden>No equipment matches your search.</p>
+        </section>
+
+        <section class="section action-section" id="issue">
+            <div class="action-intro">
+                <p class="eyebrow">READY, SET, PLAY</p>
+                <h2>Borrow equipment</h2>
+                <p>Enter your details to record an equipment loan. You can return it from your activity list below.</p>
+            </div>
+            <form class="issue-form" id="issueForm">
+                <label for="studentName">Your name</label>
+                <input id="studentName" name="name" type="text" autocomplete="name" maxlength="80" placeholder="e.g. Alex Morgan" required>
+
+                <label for="mobile">Mobile number</label>
+                <input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number" aria-describedby="mobileHint" required>
+                <small id="mobileHint">Enter 10 digits, numbers only.</small>
+
+                <label for="equipmentSelect">Choose equipment</label>
+                <select id="equipmentSelect" name="equipment" required></select>
+
+                <button class="button button-dark" type="submit">Issue equipment</button>
+            </form>
+        </section>
+
+        <section class="section details-section" id="details">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">KNOW BEFORE YOU GO</p>
+                    <h2>Equipment details</h2>
+                </div>
+            </div>
+            <article class="details-card" id="equipmentDetails" aria-live="polite"></article>
+        </section>
+
+        <section class="section activity-section" id="activity">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">YOUR EQUIPMENT</p>
+                    <h2>Recent activity</h2>
+                </div>
+            </div>
+            <div id="loanList" class="loan-list" aria-live="polite"></div>
+            <p class="empty-state" id="activityEmpty">No equipment has been issued yet.</p>
+        </section>
+    </main>
+
+    <div class="notice" id="notice" role="status" aria-live="polite"></div>
+
+    <footer>
+        <a class="logo footer-logo" href="#home">SPORTY<span>.</span></a>
+        <p>Play more. Worry less. &copy; 2026 SPORTY</p>
+    </footer>
+</body>
+</html>
